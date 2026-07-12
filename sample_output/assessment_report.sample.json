@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "tool": "AuthorizedReadOnlyVulnAssessment",
+    "version": "1.0.0",
+    "generated_at": "2026-07-08T00:00:00+00:00",
+    "scan_profile": "safe",
+    "authorized_confirmation": true,
+    "safety_model": "read-only, no exploit, no brute force, no changes"
+  },
+  "scope": {
+    "target_url": "https://app.example.com",
+    "private_ip": "192.168.10.20",
+    "public_ip": "203.0.113.25",
+    "domain": "app.example.com",
+    "allowed_subnets": [
+      "192.168.10.0/24",
+      "203.0.113.25/32"
+    ],
+    "explicit_ips": [
+      "192.168.10.20",
+      "203.0.113.25"
+    ],
+    "explicit_domains": [
+      "app.example.com"
+    ],
+    "dns_resolutions": {
+      "app.example.com": [
+        "203.0.113.25"
+      ]
+    },
+    "skipped_resolved_ips": {}
+  },
+  "findings": [
+    {
+      "title": "Open TCP port 443 detected",
+      "target": "203.0.113.25",
+      "description": "TCP port 443 is reachable.",
+      "evidence": "{\"port\": 443, \"protocol\": \"tcp\", \"state\": \"open\", \"service\": \"https\"}",
+      "risk": "Info",
+      "business_impact": "Open services increase the exposed attack surface.",
+      "recommendation": "Confirm the service is required and restricted to intended networks.",
+      "exposure": "external-facing",
+      "category": "service"
+    }
+  ],
+  "service_discovery": [],
+  "http": {},
+  "tls": {},
+  "proxmox": {}
+}

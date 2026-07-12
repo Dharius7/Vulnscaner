@@ -1,0 +1,2 @@
+risk,title,target,exposure,category,description,business_impact,recommendation,evidence
+Info,Open TCP port 443 detected,203.0.113.25,external-facing,service,TCP port 443 is reachable.,Open services increase the exposed attack surface.,Confirm the service is required and restricted to intended networks.,"{""port"": 443}"
